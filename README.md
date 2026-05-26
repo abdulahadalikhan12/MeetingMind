@@ -1,36 +1,97 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MeetingMind — AI Meeting Workflow Agent
 
-## Getting Started
+MeetingMind turns messy meeting transcripts into structured execution output in seconds.
 
-First, run the development server:
+It extracts:
+- decisions made
+- action items with owners/deadlines/priority
+- unresolved questions
+- escalation flags that require human review
+
+It also exports results in Slack and email-ready formats.
+
+## Why this project
+
+This project was built for a workflow automation case study: automate at least 80% of a real manual workflow while escalating edge cases to humans.
+
+Chosen workflow: **meeting follow-up operations** (manual note cleanup, decision tracking, owner assignment, and escalation).
+
+## Live Demo
+
+- Local: `http://localhost:3000`
+- Hosted: add your Vercel URL here after deployment
+
+## Tech Stack
+
+- Next.js (App Router) + TypeScript
+- Tailwind CSS
+- Gemini API (`gemini-2.5-flash-lite` on free tier)
+- Deterministic escalation audit layer
+
+## How It Works
+
+1. Validate transcript quality and length
+2. Extract structured decisions/actions/questions using Gemini
+3. Parse strict JSON output
+4. Run deterministic escalation checks (ownerless, ambiguous, urgent unresolved)
+5. Render results and export to Slack/email
+
+## Escalation Rules
+
+Items are escalated when:
+- action item has no owner
+- action item is ambiguous
+- conflicting statements are detected
+- high-urgency unresolved question remains open
+- request is out of scope
+
+## Local Setup
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Set your key in `.env.local`:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```env
+GEMINI_API_KEY=your_key_here
+GEMINI_MODEL=gemini-2.5-flash-lite
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deployment (Vercel)
 
-## Learn More
+1. Push this repo to GitHub
+2. Import repo at [vercel.com/new](https://vercel.com/new)
+3. Add environment variables:
+   - `GEMINI_API_KEY`
+   - `GEMINI_MODEL` (optional, default `gemini-2.5-flash-lite`)
+4. Deploy
 
-To learn more about Next.js, take a look at the following resources:
+## Repository Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```text
+src/
+  app/
+    api/process/route.ts
+    page.tsx
+  components/
+    ResultsPanel.tsx
+    StageTracker.tsx
+  lib/
+    agent.ts
+    export.ts
+    prompts.ts
+    types.ts
+WRITEUP.md
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Case Study Write-up
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See `WRITEUP.md` for:
+- why this problem
+- target user
+- architecture and escalation boundaries
+- failure handling
+- lessons learned
