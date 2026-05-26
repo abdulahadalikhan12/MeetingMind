@@ -18,8 +18,9 @@ Chosen workflow: **meeting follow-up operations** (manual note cleanup, decision
 
 ## Live Demo
 
+**[https://meeting-mind-lyart.vercel.app/](https://meeting-mind-lyart.vercel.app/)**
+
 - Local: `http://localhost:3000`
-- Hosted: add your Vercel URL here after deployment
 
 ## Tech Stack
 

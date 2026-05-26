@@ -1,5 +1,7 @@
 # MeetingMind — Case Study Write-up
 
+**Live agent:** [https://meeting-mind-lyart.vercel.app/](https://meeting-mind-lyart.vercel.app/) · **Code:** [https://github.com/abdulahadalikhan12/MeetingMind](https://github.com/abdulahadalikhan12/MeetingMind)
+
 ## Why this problem?
 
 I chose meeting follow-up because it is repetitive, high-frequency, and still mostly manual in many teams. After every meeting, someone spends time converting a messy transcript into decisions, action items, owners, deadlines, and unresolved risks. This is exactly the kind of workflow where an AI agent can automate most of the work while escalating ambiguous cases.
